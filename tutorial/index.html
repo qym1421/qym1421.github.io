@@ -5,6 +5,86 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>qym1421.■■■.■</title>
     <link rel="stylesheet" href="../style.css" />
+    <style>
+        /* ===== 分页布局 ===== */
+        .tutorial-layout {
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+        }
+
+        .tutorial-nav {
+            flex: 0 0 180px;
+            position: sticky;
+            top: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            border-right: 1px solid var(--border-main);
+            padding-right: 1rem;
+        }
+
+        .tutorial-nav-item {
+            background: transparent;
+            border: 1px solid var(--btn-border);
+            color: var(--btn-text);
+            padding: 0.5rem 0.9rem;
+            font-size: 0.85rem;
+            border-radius: 6px;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s;
+            font-weight: 300;
+            letter-spacing: 0.3px;
+            background-color: var(--btn-bg);
+        }
+
+        .tutorial-nav-item:hover {
+            background-color: var(--btn-hover-bg);
+            color: var(--btn-hover-text);
+            border-color: var(--btn-hover-border);
+        }
+
+        .tutorial-nav-item.active {
+            background-color: var(--btn-hover-bg);
+            color: var(--btn-hover-text);
+            border-color: var(--btn-hover-border);
+            font-weight: 500;
+        }
+
+        .tutorial-panel {
+            flex: 1;
+            min-width: 0;
+            display: none;
+        }
+
+        .tutorial-panel.active {
+            display: block;
+        }
+
+        /* 移动端：导航变横向滚动 */
+        @media (max-width: 600px) {
+            .tutorial-layout {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .tutorial-nav {
+                flex: none;
+                width: 100%;
+                flex-direction: row;
+                overflow-x: auto;
+                border-right: none;
+                border-bottom: 1px solid var(--border-main);
+                padding-right: 0;
+                padding-bottom: 0.6rem;
+                position: static;
+            }
+            .tutorial-nav-item {
+                white-space: nowrap;
+                flex-shrink: 0;
+            }
+        }
+    </style>
 </head>
 <body>
     <div id="app">
@@ -32,72 +112,128 @@
                 <p id="zh-sub" class="sub">简单几步，即可联机</p>
             </header>
 
-            <section class="tutorial">
-                <h2 id="zh-section1-title">想与 Qiuym 联机体验？</h2>
+            <div class="tutorial-layout">
+                <!-- 左侧导航 -->
+                <nav class="tutorial-nav" id="zh-nav">
+                    <button class="tutorial-nav-item active" data-panel="tutorial">联机教程</button>
+                    <button class="tutorial-nav-item" data-panel="launcher">启动器下载</button>
+                    <button class="tutorial-nav-item" data-panel="contact">联系 qym1421</button>
+                </nav>
 
-                <!-- 方案一 -->
-                <div class="scheme">
-                    <h3 id="zh-zt-title">方案一：ZeroTier One <span class="badge">最多10人</span></h3>
-                    <ul class="links">
-                        <li><strong id="zh-zt-official">官网下载：</strong><a href="https://www.zerotier.com/download/" target="_blank">https://www.zerotier.com/download/</a></li>
-                        <li><strong id="zh-zt-cloud">网盘链接：</strong>
-                            <ul>
-                                <li><strong>Linux arm64:</strong> <a href="https://1847638099.share.123pan.cn/123pan/2h2dvd-NanQd" target="_blank">链接一</a> · <a href="https://1847638099.share.123pan.cn/123pan/2h2dvd-L2jQd" target="_blank">链接二</a></li>
-                                <li><strong>Linux amd64:</strong> 请到官网下载。</li>
-                                <li><strong>MacOS:</strong> <a href="https://1847638099.share.123pan.cn/123pan/2h2dvd-NanQd" target="_blank">下载</a></li>
-                                <li><strong>Windows(x86_64):</strong> <a href="https://1847638099.share.123pan.cn/123pan/2h2dvd-NanQd" target="_blank">下载</a>（32/64位通用）</li>
-                            </ul>
-                        </li>
-                        <li style="margin-top: 0.8rem; border-top: 1px dashed var(--border-main); padding-top: 0.8rem;">
-                            <strong id="zh-zt-direct">直接下载：</strong>
-                            <ul style="display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; padding-left: 0; margin-top: 0.3rem;">
-                                <li><span style="color: var(--text-muted);">Windows</span> <a href="download/ZeroTier%20One.msi" target="_blank">ZeroTier One.msi</a> <span style="font-size:0.7rem; color:var(--text-muted);">(32/64位通用)</span></li>
-                                <li><span style="color: var(--text-muted);">macOS</span> <a href="download/ZeroTier%20One.pkg" target="_blank">ZeroTier One.pkg</a></li>
-                                <li><span style="color: var(--text-muted);">Android</span> <a href="download/ZeroTier%20One_1.16.0.apk" target="_blank">ZeroTier One_1.16.0.apk</a></li>
-                            </ul>
-                        </li>
-                    </ul>
-                    <p class="net-id">
-                        <strong id="zh-zt-netid">Network ID</strong>
-                        <span class="id">3b19b3a716bddde9</span>
-                        <button class="copy-btn" data-copy="3b19b3a716bddde9" id="zh-zt-copy">复制</button>
-                    </p>
-                </div>
+                <!-- 右侧内容 -->
+                <div class="tutorial-content">
+                    <!-- 分页：联机教程 -->
+                    <div class="tutorial-panel active" id="zh-panel-tutorial">
+                        <section class="tutorial">
+                            <h2 id="zh-section1-title">想与 Qiuym 联机体验？</h2>
 
-                <!-- 方案二 -->
-                <div class="scheme">
-                    <h3 id="zh-astral-title">方案二：Astral</h3>
-                    <ul class="links">
-                        <li><strong id="zh-astral-official">官网下载：</strong>
-                            <ul>
-                                <li><a href="https://astral.fan/quick-start/download-install/" target="_blank">路线一（夸克网盘）</a></li>
-                                <li><a href="https://github.com/ldoubil/astral/releases/tag/v2.9.12" target="_blank">路线二（GitHub）</a></li>
-                            </ul>
-                        </li>
-                        <li><strong id="zh-astral-cloud">网盘链接：</strong> <a href="https://wwbbs.lanzouq.com/iJL3G41gvura" target="_blank">蓝奏云</a> 密码: fn8c (非最新，内置Github可更新)</li>
-                    </ul>
-                    <p class="room">
-                        <strong id="zh-astral-room">房间号</strong>
-                        <span class="code">astral://room?code=H4sIAAAAAAAAAxXHsQrCMBRA0V-Ru7iE9r0iTfL-wcFZHCRU6JAam3Qo4r9Lz3a-LBi3edvzuZ6u8zKl9flqOFaM4MdRBxzlSJQYjmQMHBOmjordaalY3-fU7Z_auvYupioqPBwJQ33wKhovfhDh9wevDtf8dAAAAA</span>
-                        <button class="copy-btn" data-copy="astral://room?code=H4sIAAAAAAAAAxXHsQrCMBRA0V-Ru7iE9r0iTfL-wcFZHCRU6JAam3Qo4r9Lz3a-LBi3edvzuZ6u8zKl9flqOFaM4MdRBxzlSJQYjmQMHBOmjordaalY3-fU7Z_auvYupioqPBwJQ33wKhovfhDh9wevDtf8dAAAAA" id="zh-astral-copy">复制</button>
-                    </p>
-                </div>
+                            <!-- 方案一 -->
+                            <div class="scheme">
+                                <h3 id="zh-zt-title">方案一：ZeroTier One <span class="badge">最多10人</span></h3>
+                                <ul class="links">
+                                    <li><strong id="zh-zt-official">官网下载：</strong><a href="https://www.zerotier.com/download/" target="_blank">https://www.zerotier.com/download/</a></li>
+                                    <li><strong id="zh-zt-cloud">网盘链接：</strong>
+                                        <ul>
+                                            <li><strong>Linux arm64:</strong> <a href="https://1847638099.share.123pan.cn/123pan/2h2dvd-NanQd" target="_blank">链接一</a> · <a href="https://1847638099.share.123pan.cn/123pan/2h2dvd-L2jQd" target="_blank">链接二</a></li>
+                                            <li><strong>Linux amd64:</strong> 请到官网下载。</li>
+                                            <li><strong>MacOS:</strong> <a href="https://1847638099.share.123pan.cn/123pan/2h2dvd-NanQd" target="_blank">下载</a></li>
+                                            <li><strong>Windows(x86_64):</strong> <a href="https://1847638099.share.123pan.cn/123pan/2h2dvd-NanQd" target="_blank">下载</a>（32/64位通用）</li>
+                                        </ul>
+                                    </li>
+                                    <li style="margin-top: 0.8rem; border-top: 1px dashed var(--border-main); padding-top: 0.8rem;">
+                                        <strong id="zh-zt-direct">直接下载：</strong>
+                                        <ul style="display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; padding-left: 0; margin-top: 0.3rem;">
+                                            <li><span style="color: var(--text-muted);">Windows</span> <a href="download/ZeroTier%20One.msi" target="_blank">ZeroTier One.msi</a> <span style="font-size:0.7rem; color:var(--text-muted);">(32/64位通用)</span></li>
+                                            <li><span style="color: var(--text-muted);">macOS</span> <a href="download/ZeroTier%20One.pkg" target="_blank">ZeroTier One.pkg</a></li>
+                                            <li><span style="color: var(--text-muted);">Android</span> <a href="download/ZeroTier%20One_1.16.0.apk" target="_blank">ZeroTier One_1.16.0.apk</a></li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                                <p class="net-id">
+                                    <strong id="zh-zt-netid">Network ID</strong>
+                                    <span class="id">3b19b3a716bddde9</span>
+                                    <button class="copy-btn" data-copy="3b19b3a716bddde9" id="zh-zt-copy">复制</button>
+                                </p>
+                            </div>
 
-                <!-- 测试服务器 -->
-                <div class="scheme" id="zh-server-test">
-                    <h3 id="zh-server-title">想参加 QiusMob 的测试服务器？</h3>
-                    <ul class="links">
-                        <li><strong id="zh-server-dl">整合包下载：</strong> <a href="download/QiusMob%20Client%20Package%20(for%20Server%20Use)_v1.2.1.zip" target="_blank">QiusMob Client Package (for Server Use)_v1.2.1.zip</a></li>
-                    </ul>
-                    <p id="zh-server-desc" class="server-desc">服务器运行在 Qiuym 的手机上，请先安装整合包，然后使用 ZeroTier 或 Astral 连接对应的网络/房间，最后连接虚拟局域网 IP <code>10.48.0.1</code> 即可。</p>
-                </div>
+                            <!-- 方案二 -->
+                            <div class="scheme">
+                                <h3 id="zh-astral-title">方案二：Astral</h3>
+                                <ul class="links">
+                                    <li><strong id="zh-astral-official">官网下载：</strong>
+                                        <ul>
+                                            <li><a href="https://astral.fan/quick-start/download-install/" target="_blank">路线一（夸克网盘）</a></li>
+                                            <li><a href="https://github.com/ldoubil/astral/releases/tag/v2.9.12" target="_blank">路线二（GitHub）</a></li>
+                                        </ul>
+                                    </li>
+                                    <li><strong id="zh-astral-cloud">网盘链接：</strong> <a href="https://wwbbs.lanzouq.com/iJL3G41gvura" target="_blank">蓝奏云</a> 密码: fn8c (非最新，内置Github可更新)</li>
+                                </ul>
+                                <p class="room">
+                                    <strong id="zh-astral-room">房间号</strong>
+                                    <span class="code">astral://room?code=H4sIAAAAAAAAAxXHsQrCMBRA0V-Ru7iE9r0iTfL-wcFZHCRU6JAam3Qo4r9Lz3a-LBi3edvzuZ6u8zKl9flqOFaM4MdRBxzlSJQYjmQMHBOmjordaalY3-fU7Z_auvYupioqPBwJQ33wKhovfhDh9wevDtf8dAAAAA</span>
+                                    <button class="copy-btn" data-copy="astral://room?code=H4sIAAAAAAAAAxXHsQrCMBRA0V-Ru7iE9r0iTfL-wcFZHCRU6JAam3Qo4r9Lz3a-LBi3edvzuZ6u8zKl9flqOFaM4MdRBxzlSJQYjmQMHBOmjordaalY3-fU7Z_auvYupioqPBwJQ33wKhovfhDh9wevDtf8dAAAAA" id="zh-astral-copy">复制</button>
+                                </p>
+                            </div>
 
-                <!-- 项目 -->
-                <div class="project">
-                    <h2 id="zh-project-title">想下载 Qiuym 的项目？</h2>
-                    <p id="zh-project-desc">欢迎访问 <a href="https://github.com/qym1421/" target="_blank">GitHub 主页</a></p>
+                            <!-- 测试服务器 -->
+                            <div class="scheme" id="zh-server-test">
+                                <h3 id="zh-server-title">想参加 QiusMob 的测试服务器？</h3>
+                                <ul class="links">
+                                    <li><strong id="zh-server-dl">整合包下载：</strong> <a href="download/QiusMob%20Client%20Package%20(for%20Server%20Use)_v1.2.1.zip" target="_blank">QiusMob Client Package (for Server Use)_v1.2.1.zip</a></li>
+                                </ul>
+                                <p id="zh-server-desc" class="server-desc">服务器运行在 Qiuym 的手机上，请先安装整合包，然后使用 ZeroTier 或 Astral 连接对应的网络/房间，最后连接虚拟局域网 IP <code>10.48.0.1</code> 即可。</p>
+                            </div>
+
+                            <!-- 项目 -->
+                            <div class="project">
+                                <h2 id="zh-project-title">想下载 Qiuym 的项目？</h2>
+                                <p id="zh-project-desc">欢迎访问 <a href="https://github.com/qym1421/" target="_blank">GitHub 主页</a></p>
+                            </div>
+                        </section>
+                    </div>
+
+                    <!-- 分页：启动器下载 -->
+                    <div class="tutorial-panel" id="zh-panel-launcher">
+                        <section class="tutorial">
+                            <h2 id="zh-launcher-title">启动器下载</h2>
+                            <div class="scheme">
+                                <h3 id="zh-fcl-title">FCL 启动器</h3>
+                                <ul class="links">
+                                    <li><strong id="zh-fcl-dl">下载地址：</strong> <a href="https://foldcraftlauncher.cn/html/down.html?id=0" target="_blank">https://foldcraftlauncher.cn/html/down.html?id=0</a></li>
+                                    <li id="zh-fcl-tip">推荐使用页内线路 11。</li>
+                                </ul>
+                            </div>
+                        </section>
+                    </div>
+
+                    <!-- 分页：联系 qym1421 -->
+                    <div class="tutorial-panel" id="zh-panel-contact">
+                        <section class="tutorial">
+                            <h2 id="zh-contact-title">联系 qym1421</h2>
+                            <div class="scheme">
+                                <ul class="links">
+                                    <li>
+                                        <strong id="zh-contact-phone-label">手机号：</strong>
+                                        <span class="id">13873931421</span>
+                                        <button class="copy-btn" data-copy="13873931421" id="zh-contact-phone-copy">复制</button>
+                                    </li>
+                                    <li>
+                                        <strong id="zh-contact-qq-label">QQ：</strong>
+                                        <span class="id">13873931421</span>
+                                        <button class="copy-btn" data-copy="13873931421" id="zh-contact-qq-copy">复制</button>
+                                    </li>
+                                    <li>
+                                        <strong id="zh-contact-wx-label">微信：</strong>
+                                        <span class="id">13873931421</span>
+                                        <button class="copy-btn" data-copy="13873931421" id="zh-contact-wx-copy">复制</button>
+                                    </li>
+                                </ul>
+                                <p id="zh-contact-desc" class="server-desc">以上号码均可通过手机号搜索添加，QQ 与微信同号。</p>
+                            </div>
+                        </section>
+                    </div>
                 </div>
-            </section>
+            </div>
 
             <footer>
                 <p id="zh-footer">— 完 —</p>
@@ -111,72 +247,128 @@
                 <p id="en-sub" class="sub">Get started in a few steps</p>
             </header>
 
-            <section class="tutorial">
-                <h2 id="en-section1-title">Want to play with Qiuym?</h2>
+            <div class="tutorial-layout">
+                <!-- 左侧导航 -->
+                <nav class="tutorial-nav" id="en-nav">
+                    <button class="tutorial-nav-item active" data-panel="tutorial">Tutorial</button>
+                    <button class="tutorial-nav-item" data-panel="launcher">Launcher</button>
+                    <button class="tutorial-nav-item" data-panel="contact">Contact qym1421</button>
+                </nav>
 
-                <!-- 方案一 -->
-                <div class="scheme">
-                    <h3 id="en-zt-title">Option 1: ZeroTier One <span class="badge">up to 10 players</span></h3>
-                    <ul class="links">
-                        <li><strong id="en-zt-official">Official site:</strong> <a href="https://www.zerotier.com/download/" target="_blank">https://www.zerotier.com/download/</a></li>
-                        <li><strong id="en-zt-cloud">Cloud links:</strong>
-                            <ul>
-                                <li><strong>Linux arm64:</strong> <a href="https://1847638099.share.123pan.cn/123pan/2h2dvd-NanQd" target="_blank">Link 1</a> · <a href="https://1847638099.share.123pan.cn/123pan/2h2dvd-L2jQd" target="_blank">Link 2</a></li>
-                                <li><strong>Linux amd64:</strong> Download from official site.</li>
-                                <li><strong>MacOS:</strong> <a href="https://1847638099.share.123pan.cn/123pan/2h2dvd-NanQd" target="_blank">Download</a></li>
-                                <li><strong>Windows(x86_64):</strong> <a href="https://1847638099.share.123pan.cn/123pan/2h2dvd-NanQd" target="_blank">Download</a> (32/64-bit universal)</li>
-                            </ul>
-                        </li>
-                        <li style="margin-top: 0.8rem; border-top: 1px dashed var(--border-main); padding-top: 0.8rem;">
-                            <strong id="en-zt-direct">Direct download:</strong>
-                            <ul style="display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; padding-left: 0; margin-top: 0.3rem;">
-                                <li><span style="color: var(--text-muted);">Windows</span> <a href="download/ZeroTier%20One.msi" target="_blank">ZeroTier One.msi</a> <span style="font-size:0.7rem; color:var(--text-muted);">(32/64-bit)</span></li>
-                                <li><span style="color: var(--text-muted);">macOS</span> <a href="download/ZeroTier%20One.pkg" target="_blank">ZeroTier One.pkg</a></li>
-                                <li><span style="color: var(--text-muted);">Android</span> <a href="download/ZeroTier%20One_1.16.0.apk" target="_blank">ZeroTier One_1.16.0.apk</a></li>
-                            </ul>
-                        </li>
-                    </ul>
-                    <p class="net-id">
-                        <strong id="en-zt-netid">Network ID</strong>
-                        <span class="id">3b19b3a716bddde9</span>
-                        <button class="copy-btn" data-copy="3b19b3a716bddde9" id="en-zt-copy">Copy</button>
-                    </p>
-                </div>
+                <!-- 右侧内容 -->
+                <div class="tutorial-content">
+                    <!-- 分页：联机教程 -->
+                    <div class="tutorial-panel active" id="en-panel-tutorial">
+                        <section class="tutorial">
+                            <h2 id="en-section1-title">Want to play with Qiuym?</h2>
 
-                <!-- 方案二 -->
-                <div class="scheme">
-                    <h3 id="en-astral-title">Option 2: Astral</h3>
-                    <ul class="links">
-                        <li><strong id="en-astral-official">Official site:</strong>
-                            <ul>
-                                <li><a href="https://astral.fan/quick-start/download-install/" target="_blank">Route 1 (Quark)</a></li>
-                                <li><a href="https://github.com/ldoubil/astral/releases/tag/v2.9.12" target="_blank">Route 2 (GitHub)</a></li>
-                            </ul>
-                        </li>
-                        <li><strong id="en-astral-cloud">Cloud link:</strong> <a href="https://wwbbs.lanzouq.com/iJL3G41gvura" target="_blank">Lanzou</a> Password: fn8c (not latest, update via built-in GitHub)</li>
-                    </ul>
-                    <p class="room">
-                        <strong id="en-astral-room">Room code</strong>
-                        <span class="code">astral://room?code=H4sIAAAAAAAAAxXHsQrCMBRA0V-Ru7iE9r0iTfL-wcFZHCRU6JAam3Qo4r9Lz3a-LBi3edvzuZ6u8zKl9flqOFaM4MdRBxzlSJQYjmQMHBOmjordaalY3-fU7Z_auvYupioqPBwJQ33wKhovfhDh9wevDtf8dAAAAA</span>
-                        <button class="copy-btn" data-copy="astral://room?code=H4sIAAAAAAAAAxXHsQrCMBRA0V-Ru7iE9r0iTfL-wcFZHCRU6JAam3Qo4r9Lz3a-LBi3edvzuZ6u8zKl9flqOFaM4MdRBxzlSJQYjmQMHBOmjordaalY3-fU7Z_auvYupioqPBwJQ33wKhovfhDh9wevDtf8dAAAAA" id="en-astral-copy">Copy</button>
-                    </p>
-                </div>
+                            <!-- 方案一 -->
+                            <div class="scheme">
+                                <h3 id="en-zt-title">Option 1: ZeroTier One <span class="badge">up to 10 players</span></h3>
+                                <ul class="links">
+                                    <li><strong id="en-zt-official">Official site:</strong> <a href="https://www.zerotier.com/download/" target="_blank">https://www.zerotier.com/download/</a></li>
+                                    <li><strong id="en-zt-cloud">Cloud links:</strong>
+                                        <ul>
+                                            <li><strong>Linux arm64:</strong> <a href="https://1847638099.share.123pan.cn/123pan/2h2dvd-NanQd" target="_blank">Link 1</a> · <a href="https://1847638099.share.123pan.cn/123pan/2h2dvd-L2jQd" target="_blank">Link 2</a></li>
+                                            <li><strong>Linux amd64:</strong> Download from official site.</li>
+                                            <li><strong>MacOS:</strong> <a href="https://1847638099.share.123pan.cn/123pan/2h2dvd-NanQd" target="_blank">Download</a></li>
+                                            <li><strong>Windows(x86_64):</strong> <a href="https://1847638099.share.123pan.cn/123pan/2h2dvd-NanQd" target="_blank">Download</a> (32/64-bit universal)</li>
+                                        </ul>
+                                    </li>
+                                    <li style="margin-top: 0.8rem; border-top: 1px dashed var(--border-main); padding-top: 0.8rem;">
+                                        <strong id="en-zt-direct">Direct download:</strong>
+                                        <ul style="display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; padding-left: 0; margin-top: 0.3rem;">
+                                            <li><span style="color: var(--text-muted);">Windows</span> <a href="download/ZeroTier%20One.msi" target="_blank">ZeroTier One.msi</a> <span style="font-size:0.7rem; color:var(--text-muted);">(32/64-bit)</span></li>
+                                            <li><span style="color: var(--text-muted);">macOS</span> <a href="download/ZeroTier%20One.pkg" target="_blank">ZeroTier One.pkg</a></li>
+                                            <li><span style="color: var(--text-muted);">Android</span> <a href="download/ZeroTier%20One_1.16.0.apk" target="_blank">ZeroTier One_1.16.0.apk</a></li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                                <p class="net-id">
+                                    <strong id="en-zt-netid">Network ID</strong>
+                                    <span class="id">3b19b3a716bddde9</span>
+                                    <button class="copy-btn" data-copy="3b19b3a716bddde9" id="en-zt-copy">Copy</button>
+                                </p>
+                            </div>
 
-                <!-- 测试服务器 -->
-                <div class="scheme" id="en-server-test">
-                    <h3 id="en-server-title">Want to join QiusMob test server?</h3>
-                    <ul class="links">
-                        <li><strong id="en-server-dl">Package download:</strong> <a href="download/QiusMob%20Client%20Package%20(for%20Server%20Use)_v1.1.1.zip" target="_blank">QiusMob Client Package (for Server Use)_v1.1.1.zip</a></li>
-                    </ul>
-                    <p id="en-server-desc" class="server-desc">The server runs on Qiuym's phone. Install the package, use ZeroTier or Astral to join the network/room, then connect to virtual LAN IP <code>10.48.0.1</code>.</p>
-                </div>
+                            <!-- 方案二 -->
+                            <div class="scheme">
+                                <h3 id="en-astral-title">Option 2: Astral</h3>
+                                <ul class="links">
+                                    <li><strong id="en-astral-official">Official site:</strong>
+                                        <ul>
+                                            <li><a href="https://astral.fan/quick-start/download-install/" target="_blank">Route 1 (Quark)</a></li>
+                                            <li><a href="https://github.com/ldoubil/astral/releases/tag/v2.9.12" target="_blank">Route 2 (GitHub)</a></li>
+                                        </ul>
+                                    </li>
+                                    <li><strong id="en-astral-cloud">Cloud link:</strong> <a href="https://wwbbs.lanzouq.com/iJL3G41gvura" target="_blank">Lanzou</a> Password: fn8c (not latest, update via built-in GitHub)</li>
+                                </ul>
+                                <p class="room">
+                                    <strong id="en-astral-room">Room code</strong>
+                                    <span class="code">astral://room?code=H4sIAAAAAAAAAxXHsQrCMBRA0V-Ru7iE9r0iTfL-wcFZHCRU6JAam3Qo4r9Lz3a-LBi3edvzuZ6u8zKl9flqOFaM4MdRBxzlSJQYjmQMHBOmjordaalY3-fU7Z_auvYupioqPBwJQ33wKhovfhDh9wevDtf8dAAAAA</span>
+                                    <button class="copy-btn" data-copy="astral://room?code=H4sIAAAAAAAAAxXHsQrCMBRA0V-Ru7iE9r0iTfL-wcFZHCRU6JAam3Qo4r9Lz3a-LBi3edvzuZ6u8zKl9flqOFaM4MdRBxzlSJQYjmQMHBOmjordaalY3-fU7Z_auvYupioqPBwJQ33wKhovfhDh9wevDtf8dAAAAA" id="en-astral-copy">Copy</button>
+                                </p>
+                            </div>
 
-                <!-- 项目 -->
-                <div class="project">
-                    <h2 id="en-project-title">Want Qiuym's projects?</h2>
-                    <p id="en-project-desc">Visit <a href="https://github.com/qym1421/" target="_blank">GitHub homepage</a></p>
+                            <!-- 测试服务器 -->
+                            <div class="scheme" id="en-server-test">
+                                <h3 id="en-server-title">Want to join QiusMob test server?</h3>
+                                <ul class="links">
+                                    <li><strong id="en-server-dl">Package download:</strong> <a href="download/QiusMob%20Client%20Package%20(for%20Server%20Use)_v1.1.1.zip" target="_blank">QiusMob Client Package (for Server Use)_v1.1.1.zip</a></li>
+                                </ul>
+                                <p id="en-server-desc" class="server-desc">The server runs on Qiuym's phone. Install the package, use ZeroTier or Astral to join the network/room, then connect to virtual LAN IP <code>10.48.0.1</code>.</p>
+                            </div>
+
+                            <!-- 项目 -->
+                            <div class="project">
+                                <h2 id="en-project-title">Want Qiuym's projects?</h2>
+                                <p id="en-project-desc">Visit <a href="https://github.com/qym1421/" target="_blank">GitHub homepage</a></p>
+                            </div>
+                        </section>
+                    </div>
+
+                    <!-- 分页：启动器下载 -->
+                    <div class="tutorial-panel" id="en-panel-launcher">
+                        <section class="tutorial">
+                            <h2 id="en-launcher-title">Launcher Download</h2>
+                            <div class="scheme">
+                                <h3 id="en-fcl-title">FCL Launcher</h3>
+                                <ul class="links">
+                                    <li><strong id="en-fcl-dl">Download:</strong> <a href="https://foldcraftlauncher.cn/html/down.html?id=0" target="_blank">https://foldcraftlauncher.cn/html/down.html?id=0</a></li>
+                                    <li id="en-fcl-tip">Line 11 on the page is recommended.</li>
+                                </ul>
+                            </div>
+                        </section>
+                    </div>
+
+                    <!-- 分页：联系 qym1421 -->
+                    <div class="tutorial-panel" id="en-panel-contact">
+                        <section class="tutorial">
+                            <h2 id="en-contact-title">Contact qym1421</h2>
+                            <div class="scheme">
+                                <ul class="links">
+                                    <li>
+                                        <strong id="en-contact-phone-label">Phone:</strong>
+                                        <span class="id">13873931421</span>
+                                        <button class="copy-btn" data-copy="13873931421" id="en-contact-phone-copy">Copy</button>
+                                    </li>
+                                    <li>
+                                        <strong id="en-contact-qq-label">QQ:</strong>
+                                        <span class="id">13873931421</span>
+                                        <button class="copy-btn" data-copy="13873931421" id="en-contact-qq-copy">Copy</button>
+                                    </li>
+                                    <li>
+                                        <strong id="en-contact-wx-label">WeChat:</strong>
+                                        <span class="id">13873931421</span>
+                                        <button class="copy-btn" data-copy="13873931421" id="en-contact-wx-copy">Copy</button>
+                                    </li>
+                                </ul>
+                                <p id="en-contact-desc" class="server-desc">All reachable via phone number search. QQ and WeChat share the same number.</p>
+                            </div>
+                        </section>
+                    </div>
                 </div>
-            </section>
+            </div>
 
             <footer>
                 <p id="en-footer">— End —</p>
@@ -188,7 +380,6 @@
         (function() {
             // ---- DOM 元素映射 ----
             const elements = {
-                // 中文
                 zh: {
                     title: document.getElementById('zh-title'),
                     sub: document.getElementById('zh-sub'),
@@ -210,8 +401,19 @@
                     serverDesc: document.getElementById('zh-server-desc'),
                     projectTitle: document.getElementById('zh-project-title'),
                     projectDesc: document.getElementById('zh-project-desc'),
+                    launcherTitle: document.getElementById('zh-launcher-title'),
+                    fclTitle: document.getElementById('zh-fcl-title'),
+                    fclDl: document.getElementById('zh-fcl-dl'),
+                    fclTip: document.getElementById('zh-fcl-tip'),
+                    contactTitle: document.getElementById('zh-contact-title'),
+                    contactPhoneLabel: document.getElementById('zh-contact-phone-label'),
+                    contactPhoneCopy: document.getElementById('zh-contact-phone-copy'),
+                    contactQqLabel: document.getElementById('zh-contact-qq-label'),
+                    contactQqCopy: document.getElementById('zh-contact-qq-copy'),
+                    contactWxLabel: document.getElementById('zh-contact-wx-label'),
+                    contactWxCopy: document.getElementById('zh-contact-wx-copy'),
+                    contactDesc: document.getElementById('zh-contact-desc'),
                 },
-                // 英文
                 en: {
                     title: document.getElementById('en-title'),
                     sub: document.getElementById('en-sub'),
@@ -233,9 +435,21 @@
                     serverDesc: document.getElementById('en-server-desc'),
                     projectTitle: document.getElementById('en-project-title'),
                     projectDesc: document.getElementById('en-project-desc'),
+                    launcherTitle: document.getElementById('en-launcher-title'),
+                    fclTitle: document.getElementById('en-fcl-title'),
+                    fclDl: document.getElementById('en-fcl-dl'),
+                    fclTip: document.getElementById('en-fcl-tip'),
+                    contactTitle: document.getElementById('en-contact-title'),
+                    contactPhoneLabel: document.getElementById('en-contact-phone-label'),
+                    contactPhoneCopy: document.getElementById('en-contact-phone-copy'),
+                    contactQqLabel: document.getElementById('en-contact-qq-label'),
+                    contactQqCopy: document.getElementById('en-contact-qq-copy'),
+                    contactWxLabel: document.getElementById('en-contact-wx-label'),
+                    contactWxCopy: document.getElementById('en-contact-wx-copy'),
+                    contactDesc: document.getElementById('en-contact-desc'),
                 }
             };
-    
+
             // ---- 4 套文案 ----
             const texts = {
                 'zh-light': {
@@ -259,6 +473,18 @@
                     serverDesc: '服务器运行在 Qiuym 的手机上，请先安装整合包，然后使用 ZeroTier 或 Astral 连接对应的网络/房间，最后连接虚拟局域网 IP <code>10.48.0.1</code> 即可。',
                     projectTitle: '想下载 Qiuym 的项目？',
                     projectDesc: '欢迎访问 <a href="https://github.com/qym1421/" target="_blank">GitHub 主页</a>',
+                    launcherTitle: '启动器下载',
+                    fclTitle: 'FCL 启动器',
+                    fclDl: '下载地址：',
+                    fclTip: '推荐使用页内线路 11。',
+                    contactTitle: '联系 qym1421',
+                    contactPhoneLabel: '手机号：',
+                    contactPhoneCopy: '复制',
+                    contactQqLabel: 'QQ：',
+                    contactQqCopy: '复制',
+                    contactWxLabel: '微信：',
+                    contactWxCopy: '复制',
+                    contactDesc: '以上号码均可通过手机号搜索添加，QQ 与微信同号。',
                 },
                 'zh-dark': {
                     title: '呀，你找到我了呀？',
@@ -281,6 +507,18 @@
                     serverDesc: '主人的手机开着服务器呢，安装了整合包就能连上哦。用 ZeroTier 或 Astral 连上网络，再连接到 IP 10.48.0.1，就能和主人一起玩啦~',
                     projectTitle: '想下载主人的项目？',
                     projectDesc: '来 <a href="https://github.com/qym1421/" target="_blank">GitHub 主页</a> 看看吧（哼，才不是特意给你准备的）',
+                    launcherTitle: '启动器下载（自己拿）',
+                    fclTitle: 'FCL 启动器（这个给你）',
+                    fclDl: '下载地址（收好）：',
+                    fclTip: '哼，推荐用页内线路 11，别选错了。',
+                    contactTitle: '联系主人',
+                    contactPhoneLabel: '手机号（打给我）：',
+                    contactPhoneCopy: '复制（拿好）',
+                    contactQqLabel: 'QQ（加我）：',
+                    contactQqCopy: '复制（别弄丢）',
+                    contactWxLabel: '微信（也是我）：',
+                    contactWxCopy: '复制（快点）',
+                    contactDesc: '手机号、QQ、微信都是同一个，搜手机号就能找到我——哼，可别装作没看见。',
                 },
                 'en-light': {
                     title: 'Connection Guide',
@@ -303,6 +541,18 @@
                     serverDesc: 'The server runs on Qiuym\'s phone. Install the package, use ZeroTier or Astral to join the network/room, then connect to virtual LAN IP <code>10.48.0.1</code>.',
                     projectTitle: 'Want Qiuym\'s projects?',
                     projectDesc: 'Visit <a href="https://github.com/qym1421/" target="_blank">GitHub homepage</a>',
+                    launcherTitle: 'Launcher Download',
+                    fclTitle: 'FCL Launcher',
+                    fclDl: 'Download:',
+                    fclTip: 'Line 11 on the page is recommended.',
+                    contactTitle: 'Contact qym1421',
+                    contactPhoneLabel: 'Phone:',
+                    contactPhoneCopy: 'Copy',
+                    contactQqLabel: 'QQ:',
+                    contactQqCopy: 'Copy',
+                    contactWxLabel: 'WeChat:',
+                    contactWxCopy: 'Copy',
+                    contactDesc: 'All reachable via phone number search. QQ and WeChat share the same number.',
                 },
                 'en-dark': {
                     title: 'Oh my, you found me?',
@@ -325,22 +575,35 @@
                     serverDesc: 'Master\'s phone is hosting the server. Install the package and connect via ZeroTier or Astral, then connect to IP 10.48.0.1 to play with master~',
                     projectTitle: 'Want master\'s projects?',
                     projectDesc: 'Check <a href="https://github.com/qym1421/" target="_blank">GitHub homepage</a> (not that I prepared it for you)',
+                    launcherTitle: 'Launcher Download (take it yourself)',
+                    fclTitle: 'FCL Launcher (for you)',
+                    fclDl: 'Download (keep it safe):',
+                    fclTip: 'Hmph, use line 11. Don\'t pick wrong.',
+                    contactTitle: 'Contact master',
+                    contactPhoneLabel: 'Phone (call me):',
+                    contactPhoneCopy: 'Copy (take it)',
+                    contactQqLabel: 'QQ (add me):',
+                    contactQqCopy: 'Copy (don\'t lose it)',
+                    contactWxLabel: 'WeChat (also me):',
+                    contactWxCopy: 'Copy (hurry)',
+                    contactDesc: 'Phone, QQ, and WeChat are all the same number. Search my phone number and you\'ll find me—hmph, don\'t pretend you didn\'t see it.',
                 }
             };
-    
+
             // ---- 当前状态 ----
             let currentLang = 'zh';
             let currentTheme = 'light';
-    
-            // ---- 渲染函数 ----
+            let currentPanel = 'tutorial';
+
+            // ---- 渲染文案 ----
             function render() {
                 const key = currentLang + '-' + currentTheme;
                 const t = texts[key];
                 if (!t) return;
-    
+
                 const el = elements[currentLang];
                 if (!el) return;
-    
+
                 el.title.textContent = t.title;
                 el.sub.textContent = t.sub;
                 el.footer.textContent = t.footer;
@@ -361,8 +624,33 @@
                 el.serverDesc.innerHTML = t.serverDesc;
                 el.projectTitle.textContent = t.projectTitle;
                 el.projectDesc.innerHTML = t.projectDesc;
+                el.launcherTitle.textContent = t.launcherTitle;
+                el.fclTitle.textContent = t.fclTitle;
+                el.fclDl.textContent = t.fclDl;
+                el.fclTip.textContent = t.fclTip;
+                el.contactTitle.textContent = t.contactTitle;
+                el.contactPhoneLabel.textContent = t.contactPhoneLabel;
+                el.contactPhoneCopy.textContent = t.contactPhoneCopy;
+                el.contactQqLabel.textContent = t.contactQqLabel;
+                el.contactQqCopy.textContent = t.contactQqCopy;
+                el.contactWxLabel.textContent = t.contactWxLabel;
+                el.contactWxCopy.textContent = t.contactWxCopy;
+                el.contactDesc.textContent = t.contactDesc;
             }
-    
+
+            // ---- 渲染分页 ----
+            function renderPanels(lang) {
+                const panels = ['tutorial', 'launcher', 'contact'];
+                const nav = document.querySelectorAll('#' + lang + '-nav .tutorial-nav-item');
+                nav.forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.panel === currentPanel);
+                });
+                panels.forEach(p => {
+                    const el = document.getElementById(lang + '-panel-' + p);
+                    if (el) el.classList.toggle('active', p === currentPanel);
+                });
+            }
+
             // ---- 语言切换 ----
             function setLang(lang) {
                 currentLang = lang;
@@ -372,8 +660,9 @@
                 document.getElementById('content-zh').classList.toggle('active', lang === 'zh');
                 document.getElementById('content-en').classList.toggle('active', lang === 'en');
                 render();
+                renderPanels(lang);
             }
-    
+
             // ---- 风格切换 ----
             function setTheme(theme) {
                 currentTheme = theme;
@@ -383,21 +672,35 @@
                 document.getElementById('app').classList.toggle('theme-dark', theme === 'dark');
                 render();
             }
-    
-            // ---- 事件绑定 ----
+
+            // ---- 分页切换 ----
+            function setPanel(panel) {
+                currentPanel = panel;
+                renderPanels(currentLang);
+            }
+
+            // ---- 事件绑定：语言 ----
             document.querySelectorAll('.lang-btn').forEach(btn => {
                 btn.addEventListener('click', function() {
                     setLang(this.dataset.lang);
                 });
             });
-    
+
+            // ---- 事件绑定：风格 ----
             document.querySelectorAll('.style-btn').forEach(btn => {
                 btn.addEventListener('click', function() {
                     setTheme(this.dataset.theme);
                 });
             });
-    
-            // ---- 复制功能（不变） ----
+
+            // ---- 事件绑定：分页导航 ----
+            document.querySelectorAll('.tutorial-nav-item').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    setPanel(this.dataset.panel);
+                });
+            });
+
+            // ---- 复制功能 ----
             document.querySelectorAll('.copy-btn').forEach(btn => {
                 btn.addEventListener('click', function(e) {
                     e.stopPropagation();
@@ -414,7 +717,7 @@
                     }
                 });
             });
-    
+
             function fallbackCopy(text, btn) {
                 const input = document.createElement('input');
                 input.value = text;
@@ -428,7 +731,7 @@
                 } catch (err) {}
                 document.body.removeChild(input);
             }
-    
+
             function showCopied(btn) {
                 const original = btn.textContent;
                 btn.textContent = '✔';
@@ -439,10 +742,11 @@
                     btn.classList.remove('copied');
                 }, 2000);
             }
-    
+
             // ---- 初始化 ----
             setLang('zh');
             setTheme('light');
+            setPanel('tutorial');
         })();
     </script>
 </body>
